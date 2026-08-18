@@ -174,7 +174,7 @@ window.PORTFOLIO_CONFIG = {
     huggingface: "",
     location: "Gandhinagar, Gujarat, India",
     intro: "Whether it is an internship, AI collaboration, or a conversation about technology, I would love to hear from you.",
-    resumeUrl: "https://drive.google.com/file/d/1mw4yNkEcQTjggmCGRiSAYy8RIkQpuNAj/view?usp=sharing",
+    resumeUrl: "https://drive.google.com/file/d/14-nhzNLTBnqJg5yrkjEM-Uv4J_k63GHc/view?usp=sharing",
     resumeLabel: "Download Resume"
   },
 
