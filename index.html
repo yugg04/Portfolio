@@ -69,14 +69,9 @@ section { padding: 84px 0; position: relative; }
   border-bottom: 1px solid var(--line-soft);
 }
 .nav-inner { max-width: none; margin: 0; padding: 16px 40px; display: flex; align-items: center; gap: 24px; }
-/* Editorial monogram — just "YK." in Fraunces serif,
-   K in gold italic, gold dot, gold rule underneath. No box, no full name. */
-.brand {
-  font-family: var(--font-display); font-size: 32px; font-weight: 700;
-  line-height: 1; letter-spacing: 0.02em; color: var(--ink);
-  padding-bottom: 4px; border-bottom: 2px solid var(--accent);
-  white-space: nowrap;
-}
+/* Logo — the YK. image (embedded, transparent background). */
+.brand { display: inline-flex; align-items: center; line-height: 0; }
+.brand img { height: 36px; width: auto; display: block; }
 .brand:hover { text-decoration: none; }
 .brand em { font-style: italic; color: var(--accent); font-weight: 600; }
 .nav-links { display: flex; align-items: center; justify-content: center; gap: 18px; flex: 1 1 auto; margin: 0 auto; }
@@ -113,13 +108,6 @@ section { padding: 84px 0; position: relative; }
 .hero .tagline { font-size: clamp(17px, 2.4vw, 20px); max-width: 620px; color: var(--ink-soft); }
 .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin: 26px 0 34px; }
 .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 14px; color: var(--muted); }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
-.stat {
-  background: var(--surface); border: 1.5px solid var(--line-soft);
-  border-radius: var(--r-md); padding: 20px 18px; box-shadow: var(--shadow);
-}
-.stat b { font-family: var(--font-display); font-size: 32px; color: var(--accent); display: block; line-height: 1; }
-.stat span { font-size: 13.5px; color: var(--muted); font-weight: 500; }
 
 /* ---------- Cards / grids ---------- */
 .card {
@@ -312,10 +300,42 @@ footer { padding: 34px 0 44px; text-align: center; color: var(--muted); font-siz
   .menu-btn { display: block; }
   .nav-cta { display: none; }
   .grid-5, .proj-grid, .cert-grid, .stats, .gh-pinned { grid-template-columns: 1fr; }
-  .brand { font-size: 24px; }
+  .brand img { height: 28px; }
   .gh-profile .btn { margin-left: 0; }
   .featured { padding: 26px 22px; }
   .hero { padding: 48px 0 64px; }
+}
+
+
+/* ---------- Ragora chatbot (ragora-chat.js) UI fixes ----------
+   The widget lives on ragora-ai-4qof.vercel.app and injects its own
+   styles after this page loads, so these overrides use !important. */
+.rag2-panel { width: min(400px, calc(100vw - 24px)) !important; height: min(600px, calc(100dvh - 110px)) !important; }
+.rag2-head { padding: 10px 12px !important; gap: 8px !important; }
+.rag2-head > div { flex: 1 1 auto !important; min-width: 0 !important; }
+.rag2-head h3 { font-size: 15px !important; line-height: 1.2 !important; }
+.rag2-head p, .rag2-sub { font-size: 12px !important; line-height: 1.3 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; max-width: 100% !important; }
+.rag2-mark { width: 36px !important; height: 36px !important; }
+.rag2-hbtn { gap: 4px !important; flex-shrink: 0 !important; }
+.rag2-hbtn button { width: 30px !important; height: 30px !important; }
+.rag2-msgs { padding: 16px 16px 24px !important; scroll-padding-bottom: 24px !important; }
+.rag2-chips { margin-bottom: 10px !important; }
+.rag2-chip { flex-shrink: 0 !important; }
+.rag2-foot { align-items: center !important; }
+.rag2-input { min-height: 48px !important; height: 48px !important; max-height: 48px !important; overflow: hidden !important; resize: none !important; border-radius: 999px !important; padding: 13px 18px !important; white-space: nowrap !important; scrollbar-width: none !important; -ms-overflow-style: none !important; }
+.rag2-input::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+.rag2-input::placeholder { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+.rag2-foot { padding: 12px !important; gap: 10px !important; }
+.rag2-send { background: #C08A2E !important; color: #fff !important; opacity: 1 !important; width: 42px !important; height: 42px !important; }
+.rag2-send:disabled { opacity: .55 !important; }
+.rag2-actions { flex-wrap: wrap !important; }
+.rag2-actions button { white-space: nowrap !important; font-size: 12px !important; }
+.rag2-chip:hover, .rag2-chip:focus-visible { color: #fff !important; background: #C08A2E !important; border-color: #C08A2E !important; outline: none !important; }
+.rag2-chip { color: inherit !important; }
+.rag2-launch[aria-expanded="true"] { display: none !important; }
+@media (max-width: 640px) {
+  .rag2-panel { height: min(600px, calc(100dvh - 96px)) !important; border-radius: 18px 18px 0 0 !important; }
+
 }
 
 </style>
@@ -325,7 +345,7 @@ footer { padding: 34px 0 44px; text-align: center; color: var(--muted); font-siz
   <div class="progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="nav">
     <div class="nav-inner">
-      <a class="brand" href="#top" aria-label="Yug Khatri — home">Y<em>K</em><span class="dot">.</span></a>
+      <a class="brand" href="#top" aria-label="Yug Khatri — home"><img src="data:image/png;base64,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" alt="YK — Yug Khatri" width="152" height="97" /></a>
       <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" type="button">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="#about">About</a>
@@ -351,7 +371,6 @@ footer { padding: 34px 0 44px; text-align: center; color: var(--muted); font-siz
           <a class="btn ghost" href="#contact">Say hello</a>
         </div>
         <p class="hero-meta"><span id="heroMeta"></span></p>
-        <div class="stats" id="heroStats" aria-label="Highlights"></div>
       </div>
     </section>
 
@@ -488,9 +507,6 @@ footer { padding: 34px 0 44px; text-align: center; color: var(--muted); font-siz
   /* --- Hero / nav / footer --- */
   el("heroTagline").textContent = D.profile.tagline;
   el("heroMeta").textContent = D.profile.locationLine + " · " + D.profile.availability;
-  el("heroStats").innerHTML = D.stats.map(function (s) {
-    return '<div class="stat"><b>' + esc(s.value) + '</b><span>' + esc(s.label) + '</span></div>';
-  }).join("");
   el("year").textContent = new Date().getFullYear();
 
   /* --- Tech marquee + gold scroll-progress bar --- */
