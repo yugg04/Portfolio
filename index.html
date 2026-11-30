@@ -24,19 +24,18 @@
   --muted: #78716C;
   --line: #EDE3D0;
   --line-soft: #F2EBDD;
-  --accent: #B45309;
-  --accent-2: #D97706;
-  --accent-soft: #FDF0D8;
-  --gold: #F59E0B;
-  --sage: #5B7C5A;
-  --grad: linear-gradient(135deg, #B45309, #D97706 55%, #F59E0B);
+  --accent: #C08A2E;
+  --accent-2: #D9A441;
+  --accent-soft: #FBF3DF;
+  --gold: #E8B95A;
+    --grad: linear-gradient(135deg, #C08A2E, #D9A441 55%, #E8B95A);
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --r-lg: 24px;
   --r-md: 20px;
   --r-sm: 14px;
-  --shadow: 0 10px 30px rgba(180, 83, 9, 0.08);
-  --shadow-lg: 0 18px 45px rgba(180, 83, 9, 0.12);
+  --shadow: 0 10px 30px rgba(192, 138, 46, 0.08);
+  --shadow-lg: 0 18px 45px rgba(192, 138, 46, 0.12);
 }
 
 * { box-sizing: border-box; }
@@ -80,8 +79,7 @@ section { padding: 84px 0; position: relative; }
 }
 .brand:hover { text-decoration: none; }
 .brand em { font-style: italic; color: var(--accent); font-weight: 600; }
-.brand .dot { color: var(--accent); }
-.nav-links { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.brand .nav-links { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 .nav-links a { color: var(--ink-soft); font-size: 14.5px; font-weight: 500; padding: 8px 10px; }
 .nav-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .nav-cta { margin-left: 8px; }
@@ -108,19 +106,13 @@ section { padding: 84px 0; position: relative; }
 .section-head p { font-size: 17px; }
 
 /* ---------- Hero ---------- */
-.hero { padding: 72px 0 90px; overflow: hidden; }
-.hero::before, .hero::after {
-  content: ""; position: absolute; border-radius: 50%; filter: blur(2px); z-index: 0; pointer-events: none;
-}
-.hero::before { width: 340px; height: 340px; background: #FBEED3; opacity: .6; top: -110px; right: -70px; }
-.hero::after { width: 220px; height: 220px; background: #FDF0C8; opacity: .55; bottom: -60px; left: -50px; }
+.hero { padding: 72px 0 90px; }
 .hero .wrap { position: relative; z-index: 1; }
 .hero h1 { font-size: clamp(44px, 7vw, 72px); font-weight: 600; line-height: 1.05; }
 .hero h1 em { font-style: italic; color: var(--accent); font-weight: 500; }
 .hero .tagline { font-size: clamp(17px, 2.4vw, 20px); max-width: 620px; color: var(--ink-soft); }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 34px; }
 .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 14px; color: var(--muted); }
-.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sage); display: inline-block; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
 .stat {
   background: var(--surface); border: 1.5px solid var(--line-soft);
@@ -173,7 +165,6 @@ section { padding: 84px 0; position: relative; }
   padding: 36px; margin-bottom: 20px; box-shadow: var(--shadow-lg);
   position: relative; overflow: hidden;
 }
-.featured::after { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: var(--accent); opacity: .18; filter: blur(70px); right: -60px; top: -60px; }
 .featured h3 { color: var(--ink); font-size: clamp(26px, 3.5vw, 34px); }
 .featured p { color: var(--muted); }
 .featured .tag { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
@@ -244,17 +235,10 @@ section { padding: 84px 0; position: relative; }
   font-size: 12px; font-weight: 600; background: var(--accent-soft);
   color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px;
 }
-.verified { font-size: 12.5px; color: var(--sage); font-weight: 700; white-space: nowrap; }
+.verified { font-size: 12.5px; color: var(--accent); font-weight: 700; white-space: nowrap; }
 .cert-foot a { font-size: 13px; font-weight: 600; white-space: nowrap; }
 
-/* ---------- Resume / contact / footer ---------- */
-.resume-banner {
-  background: var(--grad); color: #fff; border-radius: 28px;
-  padding: 44px 36px; text-align: center; box-shadow: var(--shadow-lg);
-}
-.resume-banner h2 { color: #fff; }
-.resume-banner p { color: #FDF0D8; max-width: 560px; margin: 0 auto 22px; }
-.resume-banner .btn { background: #fff; color: var(--accent) !important; box-shadow: none; }
+/* ---------- Contact / footer ---------- */
 .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 22px; align-items: start; }
 /* Contact is buttons-only — no email/username/URL text is shown.
    Each button carries its full link in its href. */
@@ -365,7 +349,7 @@ footer { padding: 34px 0 44px; text-align: center; color: var(--muted); font-siz
           <a class="btn" href="#projects">See my work →</a>
           <a class="btn ghost" href="#contact">Say hello</a>
         </div>
-        <p class="hero-meta"><span class="dot" aria-hidden="true"></span> <span id="heroMeta"></span></p>
+        <p class="hero-meta"><span id="heroMeta"></span></p>
         <div class="stats" id="heroStats" aria-label="Highlights"></div>
       </div>
     </section>
@@ -450,16 +434,6 @@ footer { padding: 34px 0 44px; text-align: center; color: var(--muted); font-siz
       </div>
     </section>
 
-    <!-- Resume -->
-    <section id="resume" aria-label="Resume">
-      <div class="wrap">
-        <div class="resume-banner reveal">
-          <h2>Want the short version?</h2>
-          <p>Grab my resume — one page, all the highlights, ready to share.</p>
-          <a class="btn" id="resumeBtn" href="#" target="_blank" rel="noopener">Download Resume ↓</a>
-        </div>
-      </div>
-    </section>
 
     <!-- Contact -->
     <section id="contact" aria-labelledby="contactTitle">
@@ -516,7 +490,6 @@ footer { padding: 34px 0 44px; text-align: center; color: var(--muted); font-siz
   el("heroStats").innerHTML = D.stats.map(function (s) {
     return '<div class="stat"><b>' + esc(s.value) + '</b><span>' + esc(s.label) + '</span></div>';
   }).join("");
-  el("resumeBtn").href = D.contact.resumeUrl;
   el("year").textContent = new Date().getFullYear();
 
   /* --- Tech marquee + gold scroll-progress bar --- */
